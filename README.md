@@ -78,8 +78,6 @@ docs/
 - **Châu Thành Phát:** Chapter 4 (TOPSIS mathematical modeling & 3-room worked example) and Methodology presentation.
 - **Trần Việt Trung:** Chapters 6–8 (Testing, Sensitivity Analysis, Limitations & Future Work, Conclusion), Master Slide Deck (18–20 slides), live demo execution, and Results/Conclusion presentation.
 
-All application text, code identifiers, commit messages, and academic report/presentation materials are written in English (preserving team members' names as provided).
-
 ## Documentation
 
 - [Team Onboarding & Delivery Guide](docs/team-guide.md)
