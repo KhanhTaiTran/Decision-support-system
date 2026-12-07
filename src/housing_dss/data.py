@@ -19,6 +19,8 @@ def _parse_rooms(stream: TextIO) -> list[dict]:
     rooms, seen = [], set()
     for line, row in enumerate(reader, start=2):
         record = {key: (row.get(key) or "").strip() for key in REQUIRED_FIELDS}
+        if "address" in (reader.fieldnames or []):
+            record["address"] = (row.get("address") or "").strip()
         if not all(record[key] for key in ("id", "name", "source")):
             raise ValueError(f"Row {line}: ID, name, or source is missing.")
         if record["id"] in seen:

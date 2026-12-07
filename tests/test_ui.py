@@ -37,6 +37,21 @@ class ResultFormattingTests(unittest.TestCase):
             ],
         )
 
+    def test_format_rooms_includes_address_when_present(self):
+        room = {
+            "id": "T02",
+            "name": "Rental Room #02 (Linh Xuan)",
+            "address": "36C/10 Đường số 16, Phường Linh Xuân, Hồ Chí Minh",
+            "monthly_cost_vnd": 3200000.0,
+            "distance_km": 2.4,
+            "area_m2": 22.0,
+            "security_score": 1.0,
+            "amenities_score": 4.0,
+            "score": 0.65,
+        }
+        formatted = format_rooms([room])
+        self.assertEqual(formatted[0]["Address"], room["address"])
+
 
 class PresetProfileTests(unittest.TestCase):
     def test_preset_profiles_contain_expected_names_and_criteria(self):

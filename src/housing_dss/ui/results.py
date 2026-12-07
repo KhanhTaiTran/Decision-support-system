@@ -14,24 +14,30 @@ from housing_dss.criteria import CRITERIA
 def format_rooms(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Map ranking records to the English column labels shown in the app."""
     labels = {key: value[0] for key, value in CRITERIA.items()}
-    return [
-        {
+    include_address = any(room.get("address") for room in rows)
+    formatted = []
+    for room in rows:
+        item: dict[str, Any] = {
             "ID": room["id"],
             "Room": room["name"],
-            **{labels[key]: room[key] for key in CRITERIA},
-            "TOPSIS score": round(room["score"], 4),
         }
-        for room in rows
-    ]
+        if include_address:
+            item["Address"] = room.get("address", "")
+        item.update({labels[key]: room[key] for key in CRITERIA})
+        item["TOPSIS score"] = round(room["score"], 4)
+        formatted.append(item)
+    return formatted
 
 
 def rooms_to_csv(ranked: list[dict[str, Any]]) -> str:
     """Serialize ranked rooms and TOPSIS calculation metrics to a UTF-8 CSV string."""
     labels = {key: value[0] for key, value in CRITERIA.items()}
+    include_address = any(room.get("address") for room in ranked)
     fieldnames = [
         "Rank",
         "ID",
         "Room",
+        *(["Address"] if include_address else []),
         *[labels[key] for key in CRITERIA],
         "D+",
         "D-",
@@ -42,18 +48,19 @@ def rooms_to_csv(ranked: list[dict[str, Any]]) -> str:
     writer = csv.DictWriter(buffer, fieldnames=fieldnames)
     writer.writeheader()
     for rank, room in enumerate(ranked, start=1):
-        writer.writerow(
-            {
-                "Rank": rank,
-                "ID": room["id"],
-                "Room": room["name"],
-                **{labels[key]: room[key] for key in CRITERIA},
-                "D+": round(room["d_plus"], 6),
-                "D-": round(room["d_minus"], 6),
-                "TOPSIS score": round(room["score"], 6),
-                "Source": room.get("source", ""),
-            }
-        )
+        row = {
+            "Rank": rank,
+            "ID": room["id"],
+            "Room": room["name"],
+            **{labels[key]: room[key] for key in CRITERIA},
+            "D+": round(room["d_plus"], 6),
+            "D-": round(room["d_minus"], 6),
+            "TOPSIS score": round(room["score"], 6),
+            "Source": room.get("source", ""),
+        }
+        if include_address:
+            row["Address"] = room.get("address", "")
+        writer.writerow(row)
     return buffer.getvalue()
 
 
@@ -90,7 +97,9 @@ def _render_top_cards(top_rooms: list[dict[str, Any]]) -> None:
                 st.caption(f"Rank #{rank} · {badge_text}")
                 st.markdown(f"**{room['id']} — {room['name']}**")
                 st.metric("TOPSIS Score", f"{room['score']:.4f}")
+                address_line = f"- **Address:** {room['address']}\n" if room.get("address") else ""
                 st.write(
+                    f"{address_line}"
                     f"- **Cost:** {int(room['monthly_cost_vnd']):,} VND/mo\n"
                     f"- **Distance:** {room['distance_km']:.1f} km\n"
                     f"- **Area:** {room['area_m2']:.0f} m²\n"
