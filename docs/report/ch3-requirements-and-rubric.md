@@ -59,8 +59,8 @@ Status reflects the repository on 26 November 2026 and must be updated before su
 | FR-12 | The system shall recalculate and redisplay the ranking whenever the budget or a weight changes. | US-06 | Implemented |
 | FR-13 | The system shall order rooms with equal scores by ID so that the ranking is deterministic. | – | Implemented |
 | FR-14 | The system shall display a clear message when no room, or only one room, is within the budget. | – | Implemented |
-| FR-15 | The system shall allow the user to upload a custom CSV file of rooms that follows the same schema. | US-07 | Planned (Phase 1) |
-| FR-16 | The system shall allow the user to download the ranked results, including scores, as a CSV file. | US-07 | Planned (Phase 1) |
+| FR-15 | The system shall allow the user to upload a custom CSV file of rooms that follows the same schema. | US-07 | Implemented |
+| FR-16 | The system shall allow the user to download the ranked results, including scores, as a CSV file. | US-07 | Implemented |
 
 ## 3.5 Non-functional Requirements
 
@@ -174,8 +174,8 @@ All conditions have equal weight, and the order in which they are met does not m
 | FR-01, FR-02 | `src/housing_dss/data.py` (`load_rooms`) | `tests/test_data.py` |
 | FR-03 – FR-07 | `src/housing_dss/ui/preferences.py`, `src/housing_dss/criteria.py` | `tests/test_ui.py` |
 | FR-08, FR-13 | `src/housing_dss/topsis.py` (`rank_rooms`) | `tests/test_topsis.py` |
-| FR-09 – FR-12, FR-14 | `src/housing_dss/ui/results.py`, `app.py` | `tests/test_ui.py`, demo walk-through |
-| FR-15, FR-16 | Planned | Planned |
+| FR-09 – FR-12, FR-14, FR-16 | `src/housing_dss/ui/results.py`, `app.py` | `tests/test_ui.py`, demo walk-through |
+| FR-15 | `src/housing_dss/data.py` (`load_rooms_from_bytes`), `app.py` | `tests/test_data.py` |
 | NFR-04 | `src/housing_dss/topsis.py` | Manual example (Chapter 4) and test (Chapter 6) |
 | NFR-05 | `data.py`, `topsis.py`, `results.py` | Edge-case tests (Chapter 6) |
 | NFR-10 | `data/rooms_sample.csv`, `data/README.md` | `tests/test_data.py`, `docs/data-validation.md` |

@@ -3,8 +3,8 @@
 A Model-driven Decision Support System (DSS) using vector-normalized TOPSIS for multi-criteria student accommodation selection. Developed for the Information Systems Management (ISM) course at International University (VNU-HCM).
 
 ### Project Delivery Pipeline (Target: December 12, 2026):
-- **Phase 1 (Core Essentials):** Preset weight profiles, custom CSV upload & export, Top-3 visual highlight cards, manual mathematical benchmark, and 100% test automation.
-- **Phase 2 (Advanced Extensions):** Real rental web scraping, interactive campus accommodation map, and visual criterion radar/bar charts.
+- **Phase 1 (Core Essentials):** Preset weight profiles (4 profiles), custom CSV upload & export, Top-3 visual highlight cards, manual mathematical benchmark, and 100% test automation.
+- **Phase 2 (Visual Analytics & Scope Freeze):** Offline Altair visual analytics (Top-3 comparison & score charts). Web scraping and live map/geocoding APIs remain out of scope (documented as Future Work in Chapter 7).
 - **Phase 3 (Final Delivery):** 25–35 page academic report (PDF), 18–20 slide presentation deck (20 min), offline video demo, and final seminar defense on **December 12, 2026**.
 
 ## Local setup
@@ -45,16 +45,15 @@ docs/                        # Methodology, report, slides, and demo materials
 
 ## Module ownership
 
-- **Hồ Ngọc An**: requirements and report coordination.
-- **Châu Thành Phát**: `src/housing_dss/topsis.py`, methodology, and sensitivity analysis.
-- **Trần Khánh Tài**: `app.py`, packaging, interface, CSV import/export, and integration.
-- **Trần Việt Trung**: `tests/`, demo scenarios, integration testing, and backup video.
+- **Trần Khánh Tài**: all codebase implementation (`app.py`, `src/housing_dss/`, `tests/`), CI checks, technical evidence pack (`docs/topsis-worked-example.md`, `docs/sensitivity-results.md`, `docs/test-evidence.md`, `docs/architecture-notes.md`), backup demo video, and Architecture/Implementation presentation.
+- **Hồ Ngọc An**: requirements, data validation rubric, Report Lead (Chapters 1–3, final 25–35 page PDF compilation), and Problem/Requirements/Data presentation.
+- **Châu Thành Phát**: Chapter 4 (TOPSIS mathematical modeling & 3-room worked example using the verified benchmark) and Methodology presentation.
+- **Trần Việt Trung**: Chapters 6–8 (Testing, Sensitivity Analysis, Limitations & Future Work, Conclusion), Master Slide Deck (18–20 slides), live demo execution, and Results/Conclusion presentation.
 
-Coordinate schema and function signature changes with the integration owner. Each member writes the report section covering their own contribution.
 All project documentation, interface text, messages, comments, and presentation materials must be written in English. Preserve team members' names as provided.
 
 ### Documentation & Planning Links
-- [Master Project Roadmap (Nov 23 – Dec 12, 2026)](docs/ke-hoach-tong-the.md)
+- [Revised Project Plan (Solo Coder + Report/Presentation Team)](docs/plan.md)
 - [Report Structure & Seminar Presentation Guidelines](docs/README.md)
 - [Dataset Schema & Scoring Rubric](data/README.md)
 
@@ -91,8 +90,9 @@ The application provides:
 
 **Key tasks before final seminar:**
 - Verify an independently hand-calculated 3-room example (`docs/topsis-worked-example.md`).
-- Implement 3 preset weight profiles (Budget-focused, Campus-focused, Space/Amenities-focused) for instant sensitivity demonstration.
+- Provide 4 preset weight profiles (`Balanced`, `Budget-First`, `Campus-Proximity`, `Comfort & Space`) for instant sensitivity demonstration.
 - Add CSV export of ranked results and custom CSV upload support.
+- Add Top-3 highlight cards and offline visual analytics charts.
 - Finalize the complete 25–35 page academic report (PDF) and 20-minute presentation slides (18–20 slides).
 - Record an offline demonstration video backup.
 

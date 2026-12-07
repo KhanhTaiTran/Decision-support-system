@@ -1,5 +1,7 @@
+# Kế Hoạch Dự Án 
 
 **TOPIC:** Student Housing Decision Support System  
+**Cập nhật:** 07/12/2026 · **Seminar Day:** 11/12/2026
 
 ---
 
@@ -7,142 +9,85 @@
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
-│ Phase 1: CORE ESSENTIALS                                               │
-│ • Preset Profiles 1-click • Import/Export CSV • UI Top 3 thẻ nổi bật   │
-│ • Ví dụ tính tay 3 phòng  • Rubric dữ liệu    • Test tự động 100%      │
+│ Phase 1: CORE ESSENTIALS (Solo Coder: Trần Khánh Tài)                  │
+│ • 4 Preset Profiles (Đã xong) • Upload/Export CSV (FR-15, FR-16)       │
+│ • UI Top 3 Highlight Cards    • Ví dụ tính tay 3 phòng (NFR-04)        │
+│ • Test tự động 100% (NFR-05)  • Evidence Pack cho team viết báo cáo    │
 └──────────────────────────────────┬─────────────────────────────────────┘
-                                   │ (Xong sớm chuyển ngay sang)
+                                   │ (Xong trước Code Freeze 09/12)
                                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ Phase 2: ADVANCED EXTENSIONS                                           │
-│ • Web Scraping: Cào tin trọ thực tế quanh khu vực trường ĐHQG          │
-│ • Interactive Maps: Bản đồ trực quan (aps/Folium) định vMị các phòng   │
-│ • Visual Analytics: Biểu đồ so sánh đa chiều (Radar/Bar Chart)         │
+│ Phase 2: VISUAL ANALYTICS (Offline-Safe)                               │
+│ • Biểu đồ Altair so sánh điểm TOPSIS (C_i) & đa tiêu chí cho Top 3     │
+│ • Web Scraping & Live Map/Geocoding API: Chuyển sang Ch.7 Future Work  │
 └──────────────────────────────────┬─────────────────────────────────────┘
                                    │
                                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ Phase 3: FINAL DELIVERY                                                │
-│ • Báo cáo Final Report PDF (25–35 trang, 7 chương, lấy ảnh & data thật)│
-│ • Slide Thuyết trình (18–20 trang, căn đúng 20 phút cho 4 người)       │
-│ • Quay video demo 3–5 phút & Q&A                                       │
+│ Phase 3: FINAL DELIVERY (An, Phát, Trung chủ trì Report & Slides)      │
+│ • Final Report PDF (25–35 trang, 8 chương, dùng số liệu & ảnh thật)    │
+│ • Master Slide Deck (18–20 slides, căn đúng 20 phút cho 4 người)       │
+│ • Video demo backup 3–5 phút (Tài) & Live Demo (Trung)                 │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 2. Chi tiết Phân công Thành viên theo Giai đoạn
+## 2. Chi tiết Phân công Thành viên (Cơ cấu Mới)
 
-### Giai đoạn 1: Core Essentials
+### 2.1. Trần Khánh Tài — Solo Coder, System Integration & Evidence Pack
+- **Phạm vi Code & Test (100%):**
+  - Hoàn thiện Upload CSV tùy chỉnh (`FR-15`) và Export CSV kết quả xếp hạng (`FR-16`) trong `data.py`, `app.py`, `ui/results.py`.
+  - Thiết kế lại Top-3 phòng dạng **Highlight Cards** kèm huy hiệu ưu điểm + thêm **Visual Analytics** (biểu đồ Altair offline).
+  - Tạo bài toán đối chứng 3 phòng (`docs/topsis-worked-example.md`) và bảng kết quả phân tích độ nhạy (`docs/sensitivity-results.md`).
+  - Hoàn thiện 100% unit test & `AppTest` UI (`tests/test_data.py`, `tests/test_topsis.py`, `tests/test_ui.py`), chạy `unittest` & `compileall` PASS 100%.
+- **Bàn giao cho Team Report (Code Freeze tối 09/12):**
+  - `docs/topsis-worked-example.md`, `docs/sensitivity-results.md`, `docs/test-evidence.md`, `docs/architecture-notes.md`, và `docs/screenshots/`.
+- **Sản phẩm cuối & Thuyết trình (10–12/12):**
+  - Quay video demo backup 3–5 phút (1080p, offline).
+  - Trình bày Phần 3 Slide: *System Architecture & Implementation* (~5 phút, ~3 slides).
 
-* **Trần Khánh Tài (Application & Integration):**
-  * Thêm 4 nút **Preset Weight Profiles** vào sidebar (Balanced, Budget-First, Campus-Proximity, Comfort & Space).
-  * Thêm ô **Upload CSV tùy chỉnh** và nút **Download CSV kết quả xếp hạng**.
-  * Thiết kế lại **Top 3 phòng dạng thẻ (Cards)** với badge ưu điểm (Rẻ nhất, Gần nhất, Lựa chọn tối ưu).
-* **Châu Thành Phát (Toán & Thuật toán):**
-  * Lấy 3 phòng từ dataset, tính tay từng bước các ma trận ($X, R, V, A^+, A^-, D^+, D^-, C$) làm chuẩn đối chứng khoa học cho thuật toán.
-* **Hồ Ngọc An (Dữ liệu & Yêu cầu):**
-  * Chuẩn hóa 30 phòng trong `rooms_sample.csv`, kiểm tra rubric điểm an ninh và tiện nghi (1–5) theo công thức khách quan.
-* **Trần Việt Trung (Kiểm thử & QA):**
-  * Viết test kiểm chứng kết quả tính tay của Phát trong `tests/test_topsis.py` (`assertAlmostEqual`).
-  * Viết test cho tính năng Preset Profiles và test các trường hợp biên (0 phòng, ngân sách thấp, file sai).
+### 2.2. Hồ Ngọc An — Report Lead & Presenter Phần 1
+- **Báo cáo:**
+  - Hoàn thiện `TODO` ở Chương 1 (`docs/report/ch1-problem-statement-and-scope.md`) với 1–2 số liệu trích dẫn thực tế quanh ĐHQG-HCM.
+  - Cập nhật trạng thái `FR-15`, `FR-16` và bảng Traceability trong Chương 3 (`docs/report/ch3-requirements-and-rubric.md`) sau Code Freeze.
+  - Tổng biên tập, ghép nối Chương 1–8 thành file **Final Report PDF (25–35 trang)** thống nhất format, mục lục, và trích dẫn.
+- **Thuyết trình:** Phần 1 (~4 phút, ~3 slides) — Problem Statement, Objectives, Requirements, Data & Scoring Rubric.
 
----
+### 2.3. Châu Thành Phát — Math & Methodology Writer (Chương 4) & Presenter Phần 2
+- **Báo cáo:**
+  - Dùng số liệu & ma trận đã kiểm chứng trong `docs/topsis-worked-example.md` và `docs/sensitivity-results.md` để viết trọn vẹn **Chương 4 (TOPSIS Mathematical Modeling & Worked Example)**.
+  - Diễn giải công thức chuẩn hóa vector, $A^+/A^-$, $D^+/D^-$, $C_i$ và lý do thứ hạng thay đổi khi đổi trọng số.
+- **Thuyết trình:** Phần 2 (~6 phút, ~4 slides) — TOPSIS Methodology & 3-Room Worked Example + phụ trách Q&A toán học.
 
-### Giai đoạn 2: Advanced Extensions (khi Xong Core)
-
-1. **Web Scraping (Cào tin phòng trọ thực tế):**
-   * Viết script cào tự động các tin đăng cho thuê phòng trọ thật quanh khu vực ĐHQG-HCM / TP. Thủ Đức / Dĩ An (từ các nguồn công khai như Phongtro123, Chotot, Batdongsan...).
-   * Trích xuất các trường: Giá thuê, Khoảng cách ước tính, Diện tích, Tiện ích $\rightarrow$ Đổ vào file CSV thật để hệ thống DSS xếp hạng phòng trọ thị trường.
-2. **Interactive Map (Bản đồ Trực quan):**
-   * Tích hợp bản đồ tương tác (Google Maps / Folium / OpenStreetMap) trực tiếp trên Streamlit.
-   * Hiển thị tọa độ khuôn viên trường (Campus) và cắm ghim (Pins) các phòng trọ xung quanh; click vào ghim sẽ hiện thông tin phòng, giá và điểm xếp hạng TOPSIS.
-3. **Visual Analytics (Biểu đồ Đa chiều):**
-   * Thêm biểu đồ Radar / Bar Chart so sánh trực quan tương quan giữa các tiêu chí của các phòng trong Top 3.
-
----
-
-### Giai đoạn 3: Final Delivery (Báo cáo & Thuyết trình)
-
-* **Report:**
-  7 chương:
-    * *An:* Ch.1 (Problem Statement & Scope), Ch.2 (Model-driven DSS Theoretical Background), Ch.3 (Requirements & Rubric).
-    * *Phát:* Ch.4 (TOPSIS Mathematical Modeling & Ví dụ tính tay 3 phòng).
-    * *Tài:* Ch.5 (System Architecture, DFD, UI Implementation, Web Scraping/Maps nếu có).
-    * *Trung:* Ch.6 (Testing & Sensitivity Analysis), Ch.7 (Limitations & Future Work), Ch.8 Conclusion.
-* **Slide Thuyết trình & Demo:**
-  * Soạn 18–20 slides chia đều thời lượng
-  * Quay video màn hình demo 3–5 phút
-  * Tập dượt thuyết trình và chuẩn bị câu hỏi phản biện.
-* **Ngày 12/12/2026: SEMINAR DAY.**
+### 2.4. Trần Việt Trung — Evaluation/Conclusion Writer (Chương 6–8), Slide Lead & Live Demo
+- **Báo cáo:**
+  - Dùng `docs/test-evidence.md` và `docs/sensitivity-results.md` viết **Chương 6 (Testing & Sensitivity Analysis)**, **Chương 7 (Limitations & Future Work — gồm Web Scraping & Interactive Maps)**, và **Chương 8 (Conclusion)**.
+- **Slide & Demo:**
+  - Dựng **Master Slide Deck (18–20 slides, tiếng Anh)** từ nội dung của cả 4 thành viên và ảnh chụp từ `docs/screenshots/`.
+  - Tập dượt và thực hiện **Live Demo 3–5 phút** trực tiếp trong buổi seminar.
+- **Thuyết trình:** Phần 4 (~5 phút, ~3 slides + Live Demo 3–5 phút) — Testing, Sensitivity, Limitations & Conclusion.
 
 ---
 
-## 3. Hướng dẫn Chi tiết Từng Bước cho Task của Từng Thành viên
+## 3. Lộ trình Mốc Thời gian (07/12 – 12/12/2026)
 
-### 3.1. Châu Thành Phát — Tính tay ví dụ 3 phòng đối chứng
-* **Mục đích:** Khi giảng viên hỏi: *"Làm sao chứng minh code tính đúng thuật toán TOPSIS?"*, Phát sẽ chiếu bảng tính tay chứng minh kết quả tính bằng tay khớp 100% với số hiển thị trên app.
-* **Các bước thực hiện cụ thể:**
-  1. Chọn 3 phòng từ `rooms_sample.csv` (ví dụ: `R01`, `R02`, `R03`) với đầy đủ 5 tiêu chí.
-  2. Chọn một bộ trọng số cố định (ví dụ: $w = [0.35, 0.25, 0.15, 0.15, 0.10]$).
-  3. Lập **Ma trận quyết định $X$** ($3 \times 5$).
-  4. Tính **Ma trận chuẩn hóa vector $R$**: $r_{ij} = \frac{x_{ij}}{\sqrt{\sum_{k=1}^3 x_{kj}^2}}$.
-  5. Tính **Ma trận có trọng số $V$**: $v_{ij} = r_{ij} \times w_j$.
-  6. Xác định **Phương án lý tưởng $A^+$ và $A^-$**:
-     * Tiêu chí Cost (chi phí, khoảng cách): $A^+$ lấy giá trị min, $A^-$ lấy max.
-     * Tiêu chí Benefit (diện tích, an ninh, tiện nghi): $A^+$ lấy giá trị max, $A^-$ lấy min.
-  7. Tính **Khoảng cách Euclidean $D^+$ và $D^-$**:
-     * $D^+_i = \sqrt{\sum (v_{ij} - v^+_j)^2}$; $D^-_i = \sqrt{\sum (v_{ij} - v^-_j)^2}$.
-  8. Tính **Điểm tương đồng tương đối $C_i$**: $C_i = \frac{D^-_i}{D^+_i + D^-_i}$.
-* **Đầu ra:** 1 bảng tính Markdown/Excel có đầy đủ các bước trên $\rightarrow$ Đưa vào **Chapter 4 của Report** và **Slide thuyết trình**.
-
-### 3.2. Hồ Ngọc An — Chuẩn hóa Dữ liệu & Rubric Chấm điểm
-* **Mục đích:** Khi giảng viên hỏi: *"Dữ liệu 30 phòng này ở đâu ra? Điểm Security và Amenities dựa vào cơ sở nào mà chấm?"*, giải thích được quy tắc tính điểm khoa học, minh bạch.
-* **Các bước thực hiện cụ thể:**
-  1. **Quy tắc tính điểm An ninh (1–5):** Điểm = $1 +$ số điều kiện thỏa mãn trong 4 tiêu chí: (1) Khóa cửa riêng, (2) Kiểm soát ra vào/bảo vệ, (3) Camera an ninh, (4) Đèn chiếu sáng lối đi.
-  2. **Quy tắc tính điểm Tiện nghi (1–5):** Điểm = $1 +$ số điều kiện thỏa mãn trong 4 tiêu chí: (1) WC riêng, (2) Khu nấu ăn, (3) Có Wi-Fi, (4) Chỗ để xe máy an toàn.
-  3. **Kiểm tra file `data/rooms_sample.csv`:**
-     * Không trùng ID (`R01` đến `R30`).
-     * Cột `source` ghi rõ `synthetic` (dữ liệu giả lập thực tế, bảo đảm tính liêm chính học thuật).
-     * Mức giá, diện tích và khoảng cách sát với thực tế quanh trường ĐH Quốc Tế (VNU-HCM).
-* **Đầu ra:** File `data/README.md` cập nhật đầy đủ bảng từ điển dữ liệu (Data Dictionary) $\rightarrow$ Đưa vào **Chapter 3 của Report** và **Slide mở đầu**.
-
-### 3.3. Trần Việt Trung — Kiểm thử Tự động & Phân tích Độ nhạy
-* **Mục đích:** Chứng minh chất lượng phần mềm, đảm bảo app không bao giờ crash khi demo và chứng minh thứ hạng thay đổi hợp lý khi đổi ưu tiên (Sensitivity Analysis).
-* **Các bước thực hiện cụ thể:**
-  1. **Test kiểm chứng toán:** Vào `tests/test_topsis.py`, viết test truyền đúng 3 phòng và trọng số của Phát, kiểm tra xem `rank_rooms()` có trả về đúng điểm $C$ của Phát hay không (`assertAlmostEqual`).
-  2. **Test Preset Profiles & Độ nhạy:**
-     * Viết test kiểm tra: khi chọn "Budget-First" thì phòng rẻ nhất phải lên top.
-     * Khi chọn "Campus-Proximity" thì phòng gần trường nhất phải lên top.
-  3. **Test trường hợp biên (Edge Cases):**
-     * Budget = 0 hoặc quá thấp (kết quả rỗng, không crash).
-     * Toàn bộ 5 weights = 0 (báo lỗi hợp lệ).
-     * File CSV thiếu cột hoặc sai định dạng (thông báo lỗi thân thiện).
-* **Đầu ra:** Các hàm test tự động trong `tests/`, chạy `unittest` ra PASS 100% $\rightarrow$ Chụp log test đưa vào **Chapter 6 của Report** và **Slide**.
-
-### 3.4. Trần Khánh Tài — Kiến trúc App, Giao diện & Tính năng Nâng cao
-* **Mục đích:** Tạo ra một web app hoàn chỉnh, trực quan, chuyên nghiệp để người xem hiểu kết quả ngay trong 1 phút.
-* **Các bước thực hiện cụ thể:**
-  1. **Preset Profiles:** Tạo 4 nút chọn nhanh bộ trọng số trên sidebar để demo phân tích độ nhạy mượt mà.
-  2. **Import / Export CSV:** Xử lý upload file CSV mới và download kết quả đã xếp hạng kèm điểm TOPSIS.
-  3. **Giao diện Top 3:** Hiển thị thẻ tóm tắt phòng nổi bật với badge và thông tin trực quan.
-  4. **Tính năng nâng cao (Giai đoạn 2):** Cào dữ liệu web thật và tích hợp bản đồ cắm ghim tọa độ các phòng quanh trường.
-* **Đầu ra:** Ứng dụng Streamlit hoàn chỉnh $\rightarrow$ Chụp ảnh màn hình đưa vào **Chapter 5 của Report** và **Slide**.
+| Thời điểm | Mốc công việc | Người phụ trách |
+| :--- | :--- | :--- |
+| **07/12 – 08/12** | Sync `origin/main`, implement Upload/Export CSV (`FR-15`, `FR-16`), Top-3 Highlight Cards, Visual Analytics (Altair), xuất `topsis-worked-example.md` & `sensitivity-results.md` | Trần Khánh Tài |
+| **09/12 (22:00)** | Hoàn thiện 100% test biên & đối chứng (`NFR-04`, `NFR-05`), **CODE FREEZE**, bàn giao Evidence Pack (`test-evidence.md`, `architecture-notes.md`, `screenshots/`) | Trần Khánh Tài |
+| **10/12** | Viết xong Ch.4 (Phát), Ch.6–8 (Trung), cập nhật Ch.1 & Ch.3 (An); quay video backup & test cài đặt máy thứ 2 (Tài) | Cả nhóm |
+| **11/12** | Ghép **Final Report PDF (25–35 trang)** & chốt **Master Slide Deck (18–20 slides)**; tổng duyệt 20 phút + Demo + Q&A | Cả nhóm (An chủ trì PDF, Trung chủ trì Slide) |
+| **12/12** | **SEMINAR DAY** — Báo cáo, Live Demo & Q&A | Cả nhóm |
 
 ---
 
-## 4. Quy ước Lập trình & Phối hợp Nhóm (Team Rules)
+## 4. Quy ước Lập trình & Kiểm tra Trước khi Commit
 
-* **Ngôn ngữ 100% Tiếng Anh:** Toàn bộ tên biến, tên hàm, commit message, comments, docstrings.
-* **Quy chuẩn đặt tên (PEP 8):**
-  * Biến & Hàm: `snake_case` (vd: `rank_rooms`, `monthly_cost_vnd`, `d_plus`, `topsis_score`).
-  * Hằng số: `UPPER_SNAKE_CASE` (vd: `CRITERIA`, `REQUIRED_FIELDS`, `PRESET_PROFILES`).
-  * Class: `PascalCase` (vd: `TopsisTests`, `DataTests`).
-* **Hợp đồng Dữ liệu (Schema Contract):** Tuyệt đối không tự ý đổi tên 5 cột cốt lõi: `monthly_cost_vnd`, `distance_km`, `area_m2`, `security_score`, `amenities_score`.
-* **Quy trình Git & Pre-PR:**
-  * Làm việc trên nhánh riêng: `feat/<name>`, `test/<name>`, `docs/<name>`. Không push thẳng vào `main`.
-  * Trước khi mở PR, chạy bắt buộc trên terminal:
-    ```powershell
-    .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-    .\.venv\Scripts\python.exe -m compileall -q app.py src tests
-    ```
+* **Ngôn ngữ 100% Tiếng Anh** cho code, giao diện, commit, tài liệu báo cáo và slide (giữ nguyên tên thành viên).
+* **Schema Contract:** Không đổi tên 5 cột cốt lõi: `monthly_cost_vnd`, `distance_km`, `area_m2`, `security_score`, `amenities_score`.
+* **Kiểm tra bắt buộc:**
+  ```powershell
+  .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+  .\.venv\Scripts\python.exe -m compileall -q app.py src tests
+  ```

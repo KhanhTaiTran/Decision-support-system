@@ -1,5 +1,7 @@
 import unittest
+from pathlib import Path
 from housing_dss.criteria import CRITERIA, PRESET_PROFILES
+from housing_dss.data import load_rooms
 from housing_dss.topsis import rank_rooms
 
 def room(id, cost : float = 100, distance : float = 1, area : float = 20, security : int =3, amenities : int = 3):
@@ -60,6 +62,39 @@ class TopsisTests(unittest.TestCase):
 
         comfort_rank = rank_rooms(candidates, PRESET_PROFILES['Comfort & Space'])
         self.assertEqual(comfort_rank[0]['id'], 'spacious_comfy')
+
+    def test_worked_example_benchmark_matches_manual_calculation(self):
+        rooms = load_rooms(Path(__file__).resolve().parents[1] / 'data' / 'rooms_sample.csv')
+        sample3 = [r for r in rooms if r['id'] in ('R01', 'R02', 'R03')]
+        weights = {
+            'monthly_cost_vnd': 35,
+            'distance_km': 25,
+            'area_m2': 15,
+            'security_score': 15,
+            'amenities_score': 10,
+        }
+        ranked = rank_rooms(sample3, weights)
+        self.assertEqual([r['id'] for r in ranked], ['R03', 'R02', 'R01'])
+        expected = {
+            'R03': (0.092105, 0.194799, 0.678969),
+            'R02': (0.079724, 0.137839, 0.633558),
+            'R01': (0.194799, 0.092105, 0.321031),
+        }
+        for r in ranked:
+            d_plus, d_minus, score = expected[r['id']]
+            self.assertAlmostEqual(r['d_plus'], d_plus, places=5)
+            self.assertAlmostEqual(r['d_minus'], d_minus, places=5)
+            self.assertAlmostEqual(r['score'], score, places=5)
+
+    def test_dominated_rooms_never_outrank_dominating_rooms(self):
+        rooms = load_rooms(Path(__file__).resolve().parents[1] / 'data' / 'rooms_sample.csv')
+        dominated_pairs = [('R15', 'R03'), ('R23', 'R06'), ('R22', 'R07'), ('R10', 'R08')]
+        for profile_name, weights in PRESET_PROFILES.items():
+            ranked = rank_rooms(rooms, weights)
+            rank_pos = {r['id']: idx for idx, r in enumerate(ranked)}
+            for dominated_id, dominating_id in dominated_pairs:
+                with self.subTest(profile=profile_name, pair=(dominated_id, dominating_id)):
+                    self.assertLess(rank_pos[dominating_id], rank_pos[dominated_id])
 
 
 if __name__ == '__main__':
