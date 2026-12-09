@@ -65,7 +65,7 @@ Hệ thống của nhóm là một **Model-driven Decision Support System (DSS)*
 
 ---
 
-## 3. Tien do hien tai (Code & Evidence Pack)
+## 3. Tien do hien tai
 
 | File đã có sẵn | Nội dung bên trong | 
 | :--- | :--- | 

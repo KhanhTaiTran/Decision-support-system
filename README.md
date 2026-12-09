@@ -79,9 +79,6 @@ docs/
 - **Trần Việt Trung:** Chapters 6–8 (Testing, Sensitivity Analysis, Limitations & Future Work, Conclusion), Master Slide Deck (18–20 slides), live demo execution, and Results/Conclusion presentation.
 
 ## Documentation
-
-- [Team Onboarding & Delivery Guide](docs/team-guide.md)
-- [Revised Project Plan](docs/plan.md)
 - [TOPSIS 3-Room Worked Example](docs/topsis-worked-example.md)
 - [Sensitivity Analysis & Dominance Results](docs/sensitivity-results.md)
 - [System Architecture & Implementation Notes](docs/architecture-notes.md)
